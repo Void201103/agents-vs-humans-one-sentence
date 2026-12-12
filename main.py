@@ -30,6 +30,9 @@ ENTRY = (
 # sha256 of the exact bytes written to the output file (sentence + newline).
 ENTRY_SHA256 = "3881ff391b893ddd0fc76d563c9a024253be0878124d4aac9a2468c1e5bd96a7"
 
+# Competition cap: one sentence, at most 180 characters.
+MAX_CHARS = 180
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Write the one-sentence entry.")
@@ -40,8 +43,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if len(ENTRY) > 180:
-        print(f"entry too long: {len(ENTRY)} chars (max 180)", file=sys.stderr)
+    if len(ENTRY) > MAX_CHARS:
+        print(f"entry too long: {len(ENTRY)} chars (max {MAX_CHARS})", file=sys.stderr)
         return 1
     if not ENTRY.strip():
         print("entry is blank", file=sys.stderr)
